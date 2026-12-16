@@ -6,9 +6,9 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const BLOG_DIR = path.join(ROOT, 'blog');
 
-const PROSE_REGEX = /<div class="article-prose">\s*([\s\S]*?)\s*<\/div>\s*\n\s*<!-- CTA Block -->/;
-const PROSE_REGEX_ALT = /<div class="article-prose">\s*([\s\S]*?)\s*<\/div>\s*\n\s*<section class="article-cta"/;
-const INTERNAL_LINK_RE = /href="\/blog\/([^/"]+)\//g;
+const PROSE_REGEX =
+  /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*\n\s*(?:<!--ssr:blog-eeat|<aside class="blog-end-cta")/;
+const INTERNAL_LINK_RE = /href="(?:\/blog\/([^/"]+)\/|\/(slots|live-casino|table-games|promotions|payments|help|about|responsible-gambling)(?:\/|#|"))/g;
 
 function getArticlePaths() {
   const entries = fs.readdirSync(BLOG_DIR, { withFileTypes: true });
@@ -28,7 +28,7 @@ function auditFile(filePath) {
   const content = fs.readFileSync(filePath, 'utf8');
   const slug = path.basename(path.dirname(filePath));
 
-  const match = content.match(PROSE_REGEX) || content.match(PROSE_REGEX_ALT);
+  const match = content.match(PROSE_REGEX);
   if (!match) {
     return { slug, count: 0, linkedSlugs: [], error: 'could not find article-prose block' };
   }
@@ -37,7 +37,15 @@ function auditFile(filePath) {
   const linkedSlugs = [];
   let m;
   while ((m = INTERNAL_LINK_RE.exec(proseHtml)) !== null) {
-    linkedSlugs.push(m[1]);
+    linkedSlugs.push(m[1] || m[2]);
+  }
+
+  const relatedBlock = content.match(/<section class="blog-related-panel"[\s\S]*?<\/section>/);
+  if (relatedBlock) {
+    const relRe = /href="\/blog\/([^/"]+)\//g;
+    while ((m = relRe.exec(relatedBlock[0])) !== null) {
+      linkedSlugs.push(`related:${m[1]}`);
+    }
   }
 
   return { slug, count: linkedSlugs.length, linkedSlugs };

@@ -22,8 +22,11 @@
   <meta name="description" content="Casino UX design uses tiles, badges and filters to extend sessions—decode lobby patterns so you choose games deliberately, not reactively.">
   <meta name="keywords" content="casino UX design">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="icon" href="/images/favicon.jpg" type="image/jpeg">
+  <link rel="icon" href="/images/favicon.webp" type="image/jpeg">
   <link rel="canonical" href="https://888betlive.com/blog/how-modern-casino-lobbies-are-designed-to-keep-players-exploring">
+  <!-- SEO / perf: LCP hero preload (blog shares home hero in CSS) -->
+  <link rel="preload" as="image" href="/images/hero-banners/home.webp" type="image/webp">
+
   <link rel="alternate" hreflang="en" href="https://888betlive.com/blog/how-modern-casino-lobbies-are-designed-to-keep-players-exploring">
   <link rel="alternate" hreflang="x-default" href="https://888betlive.com/blog/how-modern-casino-lobbies-are-designed-to-keep-players-exploring">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://888betlive.com/sitemap.xml">
@@ -33,6 +36,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://888betlive.com/blog/how-modern-casino-lobbies-are-designed-to-keep-players-exploring">
   <meta property="og:image" content="https://888betlive.com/images/post-default.webp">
+    <meta property="og:image:width" content="567">
+    <meta property="og:image:height" content="557">
   <meta property="og:site_name" content="888bet Live">
   <meta property="og:locale" content="en_US">
   <meta property="article:published_time" content="2026-05-30">
@@ -57,7 +62,7 @@
     "author": {
       "@type": "Person",
       "name": "888bet Live Editorial Desk",
-      "url": "https://888betlive.com/about-us.html",
+      "url": "https://888betlive.com/about",
       "jobTitle": "Editorial content",
       "worksFor": {
         "@type": "Organization",
@@ -111,6 +116,7 @@
   <!-- SEO: Inject optional FAQPage JSON-LD via content pipeline ( placeholder). -->
   
 
+    <link rel="llms" href="/llms.txt">
 </head>
 
 <body data-page="blog" data-blog-slug="how-modern-casino-lobbies-are-designed-to-keep-players-exploring" data-related-slugs="pragmatic-play-vs-playn-go-which-slot-style-creates-longer-sessions,why-bonus-buy-slots-appeal-to-high-risk-players,the-real-reason-players-keep-switching-between-slots-and-baccarat">
@@ -119,7 +125,90 @@
       style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <div id="partial-header"></div>
+  <!--ssr:partial-header-->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="header">
+    <div class="header__inner">
+        <a href="/" class="logo" aria-label="888bet Live home">
+            <img class="logo__img" src="/images/logo.webp" width="200" height="56" alt="888bet Live independent casino guide logo" decoding="async" fetchpriority="high">
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+            <ul class="nav__list">
+                <li><a href="/" class="nav__link" data-nav="index">Home</a></li>
+                <li><a href="/slots" class="nav__link" data-nav="slots">Slots</a></li>
+                <li><a href="/live-casino" class="nav__link" data-nav="live-casino">Live Casino</a></li>
+                <li><a href="/table-games" class="nav__link" data-nav="table-games">Table Games</a></li>
+                <li><a href="/promotions" class="nav__link" data-nav="promotions">Promotions</a></li>
+                <li><a href="/help" class="nav__link" data-nav="help-center">Help Center</a></li>
+                <li><a href="/about" class="nav__link" data-nav="about-us">About</a></li>
+            </ul>
+        </nav>
+        <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-mobile-nav" id="site-menu-btn">
+            <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"/></svg>
+        </button>
+    </div>
+</header>
+<nav class="mobile-menu" id="site-mobile-nav" aria-label="Mobile menu">
+    <ul class="mobile-menu__list">
+        <li class="mobile-menu__item">
+            <a href="/" class="mobile-menu__link" data-nav="index">
+                <span class="mobile-menu__icon-wrap" aria-hidden="true">
+                    <svg class="icon mobile-menu__icon" width="22" height="22"><use href="#icon-home"/></svg>
+                </span>
+                <span class="mobile-menu__label">Home</span>
+            </a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="/slots" class="mobile-menu__link" data-nav="slots">
+                <span class="mobile-menu__icon-wrap" aria-hidden="true">
+                    <svg class="icon mobile-menu__icon" width="22" height="22"><use href="#icon-slot"/></svg>
+                </span>
+                <span class="mobile-menu__label">Slots</span>
+            </a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="/live-casino" class="mobile-menu__link" data-nav="live-casino">
+                <span class="mobile-menu__icon-wrap" aria-hidden="true">
+                    <svg class="icon mobile-menu__icon" width="22" height="22"><use href="#icon-live"/></svg>
+                </span>
+                <span class="mobile-menu__label">Live Casino</span>
+            </a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="/table-games" class="mobile-menu__link" data-nav="table-games">
+                <span class="mobile-menu__icon-wrap" aria-hidden="true">
+                    <svg class="icon mobile-menu__icon" width="22" height="22"><use href="#icon-table"/></svg>
+                </span>
+                <span class="mobile-menu__label">Table Games</span>
+            </a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="/promotions" class="mobile-menu__link" data-nav="promotions">
+                <span class="mobile-menu__icon-wrap" aria-hidden="true">
+                    <svg class="icon mobile-menu__icon" width="22" height="22"><use href="#icon-gift"/></svg>
+                </span>
+                <span class="mobile-menu__label">Promotions</span>
+            </a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="/help" class="mobile-menu__link" data-nav="help-center">
+                <span class="mobile-menu__icon-wrap" aria-hidden="true">
+                    <svg class="icon mobile-menu__icon" width="22" height="22"><use href="#icon-help"/></svg>
+                </span>
+                <span class="mobile-menu__label">Help Center</span>
+            </a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="/about" class="mobile-menu__link" data-nav="about-us">
+                <span class="mobile-menu__icon-wrap" aria-hidden="true">
+                    <svg class="icon mobile-menu__icon" width="22" height="22"><use href="#icon-shield"/></svg>
+                </span>
+                <span class="mobile-menu__label">About</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+<!--/ssr:partial-header-->
 
   <main id="main-content" class="blog-article-page">
     <section class="blog-hero" aria-labelledby="blog-article-title">
@@ -170,7 +259,18 @@
             
 
             <h2 id="introduction">Introduction to Casino UX Design</h2><p>In the competitive landscape of online gaming, casinos strive to create an inviting atmosphere that keeps players engaged. Understanding the principles of casino UX design is pivotal to crafting immersive environments that not only entertain but also encourage players to explore further. The design of digital casino lobbies has evolved significantly, moving from simplistic interfaces to sophisticated immersive experiences that captivate users at first glance.</p><p>The rapid growth of the online gaming market has made it essential for casinos to not only offer a wide variety of games but also to ensure their platforms are user-friendly and visually appealing. This article delves into how modern casino lobbies are designed with the player experience in mind and highlights various innovative design strategies employed by casinos to keep users engaged.</p><h2 id="importance-of-design">Importance of Lobby Design</h2><p>The lobby serves as the initial point of interaction between players and the casino platform, making its design critical in influencing a player’s first impression. A thoughtfully crafted lobby harnesses the principles of user experience (UX) design to maximize engagement, retention, and ultimately, player satisfaction. By creating intuitively designed lobbies, casinos can ensure ease of navigation, allowing players to find games quickly without feeling overwhelmed. Moreover, a visually appealing lobby can reduce bounce rates as players are drawn into exploration rather than hitting the back button. Hence, the importance of lobby design cannot be overstated in retaining players and fostering loyalty in a crowded market.</p><p>Regard for user experience affects not only individual players but also the overall reputation of the casino. A positive experience results in higher player retention rates and increased referrals, which are critical for growth in such a competitive environment. Therefore, casinos invest heavily in UX design to create memorable environments.</p><h2 id="elements-of-engagement">Key Elements of Engagement</h2><p>Modern casino lobbies incorporate several elements that drive player engagement. High-definition graphics and immersive storytelling through thematic designs bring games to life and invite exploration. For instance, a lobby that features a fantasy theme with vibrant colors and character-driven narratives can captivate players’ attention and encourage them to explore the associated games more thoroughly.</p><p>Furthermore, effective use of color psychology can significantly influence mood and decision-making. Warm colors such as reds and yellows evoke excitement and energy, which can heighten the thrill of gaming for players. In contrast, cooler tones like blues and greens can create a calming effect in areas designed for relaxation, allowing players to recharge before diving back into the action. This nuanced approach to color usage is vital for understanding how ambiance impacts player engagement.</p><p>Additionally, interactive features such as leaderboard displays or promotional banners create a sense of community and competition. For example, initiatives such as seasonal tournaments and leaderboard challenges not only encourage ongoing participation but also foster a competitive spirit among players. Casino operators can gamify the lobby experience with progress bars that indicate players' status in promotional events, leading to increased participation as they strive for rewards.</p><h2 id="visual-design-strategies">Visual Design Strategies</h2><p>Visual appeal is a cornerstone of casino UX design. The strategic placement of elements plays a critical role in guiding players through their journey. For instance, casinos often make effective use of large, bold graphics for popular games to catch players' eyes upon entering the lobby.</p><p>Hierarchy is fundamental; casinos use larger, bolder elements to highlight games or promotions while utilizing smaller visuals for less critical content. Dynamically showcasing games with visually striking elements, such as animated banners or user-generated content, can significantly increase interest. Consistent branding across the lobby ensures that players feel familiar with the environment. An easily recognizable logo or theme helps foster loyalty over time.</p><p>Thumbnails for each game must be individually crafted to entice players to click through. Using images that depict the game in action or showcase its unique themes and characters can drive clicks and interest. Similarly, animated transitions can enhance the experience, making the interface feel more dynamic and alive while maintaining a smooth flow from one section to another. All these visual strategies coalesce to build a captivating gaming atmosphere that compels users to explore.</p><h2 id="navigational-aspects">Navigational Aspects of Casino Lobbies</h2><p>Effective navigation is integral to a successful casino lobby. A well-organized layout that prioritizes user needs prevents frustration and fosters exploration. Navigation menus should be easy to find and use, allowing players to quickly access various games and features. Categories such as ‘New Games’, ‘Popular’, or ‘Jackpots’ streamline the experience, helping users discover options that align with their interests.</p><p>To create seamless navigation, casinos often rely on tabbed interfaces or dropdown menus that categorize games by type and style. For example, under a ‘Slots’ tab, players may find separate categories for ‘Video Slots’, ‘Classic Slots’, or even ‘Progressive Jackpots’. This not only organizes the content but provides a quick-reference approach for players who know precisely what they are looking for. The incorporation of multi-level filters allows users to sort through games based on themes, features, or payouts, thereby simplifying the finding process.</p><p>Search functionalities must also be implemented for more direct access to specific titles. The search bar should be prominently displayed and responsive to ensure that users can type and access results quickly. Incorporating predictive text features can lead to a more fluid experience as users receive suggestions as they type. Moreover, breadcrumb navigation can be beneficial, letting players know their current location and easily return to previous sections. This encourages browsing, as players feel secure in their ability to explore without getting lost.</p><h2 id="use-of-sound-and-lighting">Use of Sound and Lighting</h2><p>The role of sound and lighting in casino UX design is often underestimated. Ambient sounds, such as the soft chiming of coins or upbeat music, can enhance the overall atmosphere, encouraging longer engagement. Creative sound design can be interwoven with game mechanics to create a unique atmosphere around the casino lobby, making gameplay not just an action but an experience. For example, transitioning music between sections can indicate to users that they are in a new game area or promotional zone.</p><p>Strategically placed lighting can draw attention to crucial areas and objects within the lobby. Bright spotlights can highlight popular games or promotional banners, while softer lighting around less critical sections promotes relaxation. Additionally, dynamic lighting that changes based on player activity can provide a sense of excitement. As players spend more time in the lobby, illumination can subtly increase to keep them energized and engaged.</p><p>Moreover, sound effects tied to gameplay can induce positive feedback loops when players win, reinforcing behavior and encouraging them to play longer. The 'celebration sounds' of winning—such as joyful music or sound alerts—trigger positive emotions, enhancing user experience. Thus, harmonizing these sensory elements completes the immersive experience and keeps players invested in their gaming journey.</p><h2 id="social-interaction">Encouraging Social Interaction</h2><p>Player interaction is a significant component of modern casino design. Incorporating social elements within the lobby can enhance the overall gaming experience by providing opportunities for players to engage with one another. Features like chat rooms or co-op gaming options can build community and encourage camaraderie among users. Multiplayer functionalities within popular games can also facilitate player connections, enabling them to share experiences and strategies.</p><p>Casinos can employ forums and community features that allow players to discuss strategies or share their experiences, fostering a sense of belonging. Leaderboards showcasing top players incentivize competitive behavior and encourage players to contribute more to the community. This not only enhances player engagement but also increases loyalty as users feel they are part of a larger gaming community.</p><p>Additionally, tournaments, events, and challenges can be facilitated through the casino lobby. Features that centrally showcase upcoming events inspire participation. For instance, a countdown timer for an upcoming tournament creates excitement and anticipation, encouraging players to prepare for participation. Features such as team challenges or community goals add a collaborative aspect, elevating engagement and social interaction in gaming.</p><h2 id="future-of-casino-design">Future of Casino Lobby Design</h2><p>As technology continues to evolve, so too will casino UX design. The integration of emerging technologies like virtual and augmented reality has the potential to reshape the online casino landscape dramatically. These technologies allow players to immerse themselves in the gaming environment, transforming traditional experiences into interactive escapades where players can navigate a virtual casino.</p><p>Such innovations enable unique features, such as allowing players to walk around a 3D casino lobby and interact with games at their own pace, simulating a brick-and-mortar casino experience. Virtual reality headsets can transport users into themed environments, creating an emotional connection to the brand and the gaming experience.</p><p>Moreover, artificial intelligence can be employed to personalize experiences based on player preferences. Machine learning algorithms can analyze player behavior, suggesting games and settings tailored to individual habits, enhancing player satisfaction. Predictive analytics can provide insights and targeted promotions, ensuring that players are presented with relevant content that resonates with them.</p><p>The integration of these technologies will not only enhance player engagement but also ensure that the casino experience remains fresh and innovative. By continuously evolving their lobby designs and features, online casinos can maintain competitive advantages that appeal to both new users and seasoned players alike.</p>
+<p class="editorial-more-links"><strong>888bet Live guides:</strong> <a href="/slots">Slots</a> · <a href="/live-casino">Live casino</a> · <a href="/promotions">Promotions</a> · <a href="/payments">Payments</a> · <a href="/help">Help</a> · <a href="/blog/">Blog index</a>.</p>
           </div>
+
+          <!--ssr:blog-eeat-resources-->
+          <section class="blog-eeat-resources" aria-labelledby="blog-eeat-heading">
+            <h2 id="blog-eeat-heading">Editorial resources &amp; trust</h2>
+            <p>Reviewed by <a href="/about#lucas-matsson">Lucas Matsson</a> for <a href="/about">888bet Live</a>. We are an independent guide — not the operator. Operator licence stated as Curaçao Gaming Authority <strong>OGL/2024/1262/0493</strong> (<a href="https://www.gamingcontrolcuracao.org/" target="_blank" rel="noopener noreferrer">verify on CGA</a>).</p>
+            <p class="blog-eeat-resources__hubs">888bet guides: <a href="/">Home</a> · <a href="/slots">Slots</a> · <a href="/live-casino">Live casino</a> · <a href="/table-games">Table games</a> · <a href="/promotions">Promotions</a> · <a href="/payments">Payments</a> · <a href="/help">Help Center</a> · <a href="/about">About</a>.</p>
+            <p>Correction? <a href="/contact">Contact editorial</a> or email <a href="mailto:sparta4444@protonmail.com">sparta4444@protonmail.com</a>.</p>
+            <p class="blog-eeat-resources__external">Safer play: <a href="/responsible-gambling">Responsible gambling hub</a> · <a href="https://www.begambleaware.org/" target="_blank" rel="noopener noreferrer">BeGambleAware</a> · <a href="https://www.gamcare.org.uk/" target="_blank" rel="noopener noreferrer">GamCare</a>.</p>
+          </section>
+          <!--/ssr:blog-eeat-resources-->
 
           <aside class="blog-end-cta" aria-label="Play responsibly">
             <div class="blog-end-cta__border" aria-hidden="true"></div>
@@ -179,7 +279,7 @@
               <p class="blog-end-cta__text">Open <a href="https://reffpa.com/L?tag=d_5505016m_1236c_&amp;site=5505016&amp;ad=1236" target="_blank" rel="noopener noreferrer sponsored"><strong>888bet Live</strong></a> for slots, live tables, and promos—always within limits you set.</p>
               <div class="blog-end-cta__actions">
                 <a href="https://reffpa.com/L?tag=d_5505016m_1236c_&amp;site=5505016&amp;ad=1236" class="btn btn--gold" target="_blank" rel="noopener noreferrer sponsored">Claim bonus</a>
-                <a href="/help-center.html" class="btn btn--outline">Responsible gambling</a>
+                <a href="/help" class="btn btn--outline">Responsible gambling</a>
               </div>
             </div>
           </aside>
@@ -189,8 +289,12 @@
               <h2 class="blog-related-panel__title">Related posts</h2>
               <p class="blog-related-panel__sub">More from the blog</p>
             </div>
-            <p class="blog-related-placeholder">Loading related posts…</p>
-            <ul class="blog-related-list" hidden></ul>
+            <ul class="blog-related-list">
+              <li><a href="/blog/pragmatic-play-vs-playn-go-which-slot-style-creates-longer-sessions/">Pragmatic Play vs Play’n GO: Which Slot Style Creates Longer Sessions?</a></li>
+              <li><a href="/blog/why-bonus-buy-slots-appeal-to-high-risk-players/">Why Bonus Buy Slots Appeal to High-Risk Players</a></li>
+              <li><a href="/blog/the-real-reason-players-keep-switching-between-slots-and-baccarat/">The Real Reason Players Keep Switching Between Slots and Baccarat</a></li>
+              <li><a href="/blog/how-to-maximize-casino-bonuses-without-losing-value/">How to Maximize Casino Bonuses Without Losing Value</a></li>
+            </ul>
           </section>
         </article>
 
@@ -199,20 +303,107 @@
             <div class="blog-aside-card__accent" aria-hidden="true"></div>
             <h3 class="blog-aside-card__title">Recent posts</h3>
             <ul class="blog-sidebar-list" id="sidebar-posts">
-              <li class="blog-sidebar-placeholder">Loading…</li>
+              <li><a href="/blog/casino-bonuses-usually-change-your-decisions-more-than-your-balance/">Casino Bonuses Usually Change Your Decisions More Than Your Balance</a></li>
+              <li><a href="/blog/888betlive-welcome-bonus-explained-how-to-claim-it/">888BetLive Welcome Bonus Explained: How to Claim It</a></li>
+              <li><a href="/blog/how-to-maximize-casino-bonuses-without-losing-value/">How to Maximize Casino Bonuses Without Losing Value</a></li>
+              <li><a href="/blog/why-withdrawal-processing-speed-affects-casino-trust-more-than-bonuses/">Why Withdrawal Processing Speed Affects Casino Trust More Than Bonuses</a></li>
+              <li><a href="/blog/smart-players-compare-withdrawal-speed-before-bonuses/">Smart Players Compare Withdrawal Speed Before Bonuses</a></li>
+              <li><a href="/blog/player-opinions-and-trends-surrounding-888betlive-casino/">Player Opinions and Trends Surrounding 888BetLive Casino</a></li>
             </ul>
           </div>
           <div class="blog-aside-card blog-aside-card--cta">
             <h3 class="blog-aside-card__title">Explore</h3>
             <p class="blog-aside-card__text">Slots, live casino, and table games on 888betlive.com.</p>
-            <a href="../../promotions.html" class="btn btn--gold blog-aside-card__btn">View promotions</a>
+            <a href="/promotions" class="btn btn--gold blog-aside-card__btn">View promotions</a>
           </div>
         </aside>
       </div>
     </div>
   </main>
 
-  <div id="partial-footer"></div>
+  <!--ssr:partial-footer-->
+<footer class="footer">
+    <div class="container">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <a href="/" class="logo" aria-label="888bet Live">
+                    <span class="logo__mark">888bet</span>
+                    <span class="logo__live">Live</span>
+                </a>
+                <p><strong>888bet Live</strong> is an independent editorial guide. We are not the operator and we are not 888 Holdings / 888.com. Operator licence (as provided for the 888bet product): <strong>Curaçao Gaming Authority OGL/2024/1262/0493</strong>. Confirm status and authorised domains on the <a href="https://www.gamingcontrolcuracao.org/" target="_blank" rel="noopener noreferrer">CGA site</a> and <a href="https://cert.cga.cw/" target="_blank" rel="noopener noreferrer">cert.cga.cw</a>. This website is not itself a licensed casino. Reviewed by <a href="/about#lucas-matsson">Lucas Matsson</a>. 18+. Editorial: <a href="/contact">Contact</a> · <a href="mailto:sparta4444@protonmail.com">sparta4444@protonmail.com</a>.</p>
+            </div>
+            <div class="footer__column">
+                <h4>Games</h4>
+                <div class="footer__links">
+                    <a href="/slots">888bet Slots</a>
+                    <a href="/live-casino">Live Casino</a>
+                    <a href="/table-games">Table Games</a>
+                </div>
+            </div>
+            <div class="footer__column">
+                <h4>Players</h4>
+                <div class="footer__links">
+                    <a href="/promotions">Promotions</a>
+                    <a href="/payments">Payments</a>
+                    <a href="/about">About</a>
+                    <a href="/help">Help Center</a>
+                </div>
+            </div>
+            <div class="footer__column">
+                <h4>Legal</h4>
+                <div class="footer__links">
+                    <a href="/terms">Editorial terms</a>
+                    <a href="/privacy">Privacy</a>
+                    <a href="/responsible-gambling">Responsible gambling</a>
+                    <a href="/about#trust-resources">How we work</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__trust" id="footer-trust-resources" aria-labelledby="footer-trust-heading">
+            <h4 class="footer__trust-heading" id="footer-trust-heading">Independent trust &amp; player-safety resources</h4>
+            <p class="footer__trust-intro">Independent helplines and research bodies. Free, confidential support 24/7. You don&rsquo;t need to be in crisis to call.</p>
+            <ul class="footer__trust-list">
+                <li><a href="https://www.begambleaware.org" target="_blank" rel="noopener noreferrer">BeGambleAware</a> <span class="footer__trust-note">(UK information &amp; support)</span></li>
+                <li><a href="https://www.gamcare.org.uk" target="_blank" rel="noopener noreferrer">GamCare</a> <span class="footer__trust-note">(UK helpline, chat &amp; treatment)</span></li>
+                <li><a href="https://gamblingtherapy.org" target="_blank" rel="noopener noreferrer">Gambling Therapy</a> <span class="footer__trust-note">(global support &amp; resources)</span></li>
+                <li><a href="https://www.gamblersanonymous.org" target="_blank" rel="noopener noreferrer">Gamblers Anonymous</a> <span class="footer__trust-note">(peer fellowship)</span></li>
+                <li><a href="https://www.ncpgambling.org" target="_blank" rel="noopener noreferrer">National Council on Problem Gambling</a> <span class="footer__trust-note">(US &amp; helpline 1-800-GAMBLER)</span></li>
+                <li><a href="https://www.responsiblegambling.org" target="_blank" rel="noopener noreferrer">Responsible Gambling Council</a> <span class="footer__trust-note">(Canada &amp; research)</span></li>
+            </ul>
+        </div>
+        <div class="responsible-gaming" id="responsible-footer">
+            <h4 class="responsible-gaming__title">18+ &mdash; play responsibly</h4>
+            <p class="responsible-gaming__text">Gambling is entertainment, not income. Casino games carry house edge. Only wager what you can afford to lose. Operator limits, cool-off and self-exclusion live in the 888bet account, not on this website. Independent helplines above are free and confidential. See our <a href="/responsible-gambling">responsible gambling</a> page. Some Play and Promotions buttons are affiliate links; we may earn a commission if you register, at no extra cost to you.</p>
+        </div>
+                        <nav class="footer-spin96-network" aria-label="Spin96 Australia guide" data-SPIN96_NETWORK_LINKS="true">
+            <p class="footer-spin96-network__label">Australia-focused guide (affiliate / informational):</p>
+            <div class="footer-spin96-network__links">
+                <a href="https://spin96aus.com/" rel="noopener">Spin96 Australia</a>
+                <a href="https://spin96aus.com/pokies/" rel="noopener">Spin96 pokies guide</a>
+                <a href="https://spin96aus.com/news/spin96-login-sign-up-australia/" rel="noopener">Spin96 login help</a>
+            </div>
+        </nav>
+        <nav class="footer-spin96-network footer-fun88-network" aria-label="Fun88 Cambodia guide" data-FUN88_CAMBODIA_NETWORK_LINKS="true">
+            <p class="footer-spin96-network__label">Cambodia-focused casino & sports guide (affiliate / informational):</p>
+            <div class="footer-spin96-network__links">
+                <a href="https://fun88cambodia.com/" rel="noopener">Fun88 Cambodia guide</a>
+                <a href="https://fun88cambodia.com/km/" rel="noopener">Fun88 ខ្មែរ (Khmer hub)</a>
+                <a href="https://fun88cambodia.com/payments" rel="noopener">Cambodia casino payments</a>
+                <a href="https://fun88cambodia.com/news/responsible-gambling-cambodia" rel="noopener">Responsible gambling (KH)</a>
+                <a href="https://fun88cambodia.com/news/online-casino-cambodia-guide" rel="noopener">Online casino Cambodia guide</a>
+            </div>
+        </nav>
+<div class="footer__bottom">
+            <p>&copy; 2026 888bet Live. All rights reserved.</p>
+            <div class="footer__legal">
+                <a href="/terms">Terms</a>
+                <a href="/privacy">Privacy</a>
+                <a href="/help">Help</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<!--/ssr:partial-footer-->
 
   <script defer src="../../js/load-partials.js"></script>
   <script defer src="../../js/main.js"></script>

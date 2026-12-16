@@ -1,5 +1,7 @@
 /**
- * 888bet Live – load header, footer; CTA banner on non-blog-article routes; SVG sprite; active nav.
+ * 888bet Live – SVG sprite + active nav.
+ * Header, footer and hub CTA are inlined in HTML (scripts/lib/inject-chrome.js).
+ * Fetch is a fallback only if a page still has empty partial mounts.
  */
 (function () {
     'use strict';
@@ -16,28 +18,6 @@
         segments[0] && segments[0].toLowerCase() === 'blog' &&
         segments.length >= 2 &&
         !isBlogListing;
-
-    /**
-     * Partials live at `/partials/` (site root). From `/blog/` use `../`; from
-     * `/blog/post-slug/` use `../../`. News uses `../` when under `/news/`.
-     */
-    function partialFetchBase() {
-        if (pathname.indexOf('/news/') !== -1) return '../';
-        if (!segments.length || segments[0].toLowerCase() !== 'blog') return '';
-        return isBlogArticlePage ? '../../' : '../';
-    }
-
-    var base = partialFetchBase();
-
-    function rewriteLinks(html) {
-        if (!base) return html;
-        return html.replace(
-            /\shref="(?!https?:\/\/|mailto:|javascript:|#|\/\/|\/|\.\.\/)([^"]+)"/gi,
-            function (_, href) {
-                return ' href="' + base + href + '"';
-            }
-        );
-    }
 
     function setActiveNav() {
         var page = document.body.getAttribute('data-page') || '';
@@ -72,21 +52,22 @@
         document.body.insertBefore(wrap.firstChild, document.body.firstChild);
     }
 
-    function run() {
-        injectSvgSprite();
+    function ready() {
+        setActiveNav();
+        window.dispatchEvent(new CustomEvent('888betlive:partials'));
+    }
+
+    function fetchFallback() {
         Promise.all([
-            fetch(base + 'partials/header.html').then(function (r) { return r.text(); }),
-            fetch(base + 'partials/footer.html').then(function (r) { return r.text(); }),
-            fetch(base + 'partials/cta-banner.html').then(function (r) { return r.text(); })
+            fetch('/partials/header.html').then(function (r) { return r.text(); }),
+            fetch('/partials/footer.html').then(function (r) { return r.text(); }),
+            fetch('/partials/cta-banner.html').then(function (r) { return r.text(); })
         ]).then(function (parts) {
-            var headerHtml = rewriteLinks(parts[0]);
-            var footerHtml = rewriteLinks(parts[1]);
-            var bannerHtml = rewriteLinks(parts[2]);
             var headerMount = document.getElementById('partial-header');
             var footerMount = document.getElementById('partial-footer');
             if (headerMount) {
                 var temp = document.createElement('div');
-                temp.innerHTML = headerHtml;
+                temp.innerHTML = parts[0];
                 var parent = headerMount.parentNode;
                 while (temp.firstChild) {
                     parent.insertBefore(temp.firstChild, headerMount);
@@ -94,21 +75,29 @@
                 headerMount.remove();
             }
             if (footerMount) {
-                footerMount.outerHTML = footerHtml;
+                footerMount.outerHTML = parts[1];
             }
             var main = document.getElementById('main-content');
-            if (main && bannerHtml.trim() && !isBlogArticlePage) {
+            if (main && parts[2].trim() && !isBlogArticlePage && !document.querySelector('.cta-banner')) {
                 var firstSection = main.querySelector('section');
                 if (firstSection) {
-                    firstSection.insertAdjacentHTML('afterend', bannerHtml);
+                    firstSection.insertAdjacentHTML('afterend', parts[2]);
                 }
             }
-            setActiveNav();
-            window.dispatchEvent(new CustomEvent('888betlive:partials'));
+            ready();
         }).catch(function () {
-            setActiveNav();
-            window.dispatchEvent(new CustomEvent('888betlive:partials'));
+            ready();
         });
+    }
+
+    function run() {
+        injectSvgSprite();
+        var needsFetch = document.getElementById('partial-header') || document.getElementById('partial-footer');
+        if (needsFetch) {
+            fetchFallback();
+            return;
+        }
+        ready();
     }
 
     if (document.readyState === 'loading') {

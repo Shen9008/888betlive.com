@@ -1,8 +1,35 @@
 'use strict';
 
 const EXCLUDED_PHRASES = new Set([
-  'mansion88', 'casino', 'slots', 'online casino', 'live casino',
+  'mansion88', 'casino', 'online casino',
 ]);
+
+/** Editorial hub phrases (longer = safer). href is root-relative. */
+const HUB_PHRASE_LINKS = [
+  { phrase: 'responsible gambling', href: '/responsible-gambling' },
+  { phrase: 'wagering requirement', href: '/promotions' },
+  { phrase: 'welcome bonus', href: '/promotions' },
+  { phrase: 'cashback bonus', href: '/promotions' },
+  { phrase: 'free spins', href: '/promotions' },
+  { phrase: 'fast withdrawals', href: '/payments' },
+  { phrase: 'fast withdrawal', href: '/payments' },
+  { phrase: 'welcome bonuses', href: '/promotions' },
+  { phrase: 'withdrawal process', href: '/payments' },
+  { phrase: 'payment method', href: '/payments' },
+  { phrase: 'live dealer', href: '/live-casino' },
+  { phrase: 'live baccarat', href: '/live-casino' },
+  { phrase: 'live roulette', href: '/live-casino' },
+  { phrase: 'game show', href: '/live-casino' },
+  { phrase: 'Megaways', href: '/slots' },
+  { phrase: 'slot volatility', href: '/slots' },
+  { phrase: 'return-to-player', href: '/slots' },
+  { phrase: 'blackjack strategy', href: '/table-games' },
+  { phrase: 'video poker', href: '/table-games' },
+  { phrase: 'Help Center', href: '/help' },
+  { phrase: 'KYC verification', href: '/help' },
+  { phrase: 'Lucas Matsson', href: '/about#lucas-matsson' },
+  { phrase: '888bet Live', href: '/' },
+];
 
 /**
  * Injects internal links into article body HTML by matching phrases from blogs (focus_keyword, title) to other posts.
@@ -126,11 +153,76 @@ function injectInternalLinks(html, blogs, currentSlug, opts = {}) {
       linkCount.total++;
       linkCount.bySlug[slug] = (linkCount.bySlug[slug] || 0) + 1;
 
-      return `<a href="/blog/${slug}" title="${phrase}">${match}</a>`;
+      return `<a href="/blog/${slug}/" title="${phrase}">${match}</a>`;
     });
   }
 
   return result;
 }
 
-module.exports = { injectInternalLinks };
+/**
+ * Links first occurrence of hub phrases to main guides (skips headings/anchors).
+ */
+function injectHubLinks(html, opts = {}) {
+  const maxLinks = opts.maxHubLinks ?? 6;
+  const excluded = new Set([
+    ...EXCLUDED_PHRASES,
+    ...(opts.excludePhrases || []).map((p) => p.toLowerCase()),
+  ]);
+
+  if (!html || typeof html !== 'string') return html;
+
+  const sorted = [...HUB_PHRASE_LINKS].sort((a, b) => b.phrase.length - a.phrase.length);
+  let total = 0;
+  const usedHref = new Set();
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function isInsideAnchor(textBeforeMatch) {
+    const lastOpen = Math.max(textBeforeMatch.lastIndexOf('<a '), textBeforeMatch.lastIndexOf('<a>'));
+    const lastClose = textBeforeMatch.lastIndexOf('</a>');
+    if (lastOpen === -1) return false;
+    return lastClose === -1 || lastOpen > lastClose;
+  }
+
+  function isInsideHeading(textBeforeMatch) {
+    const tags = ['<h1', '<h2', '<h3', '<h4', '<h5', '<h6'];
+    const closeTags = ['</h1>', '</h2>', '</h3>', '</h4>', '</h5>', '</h6>'];
+    const lastOpen = Math.max(...tags.map((t) => textBeforeMatch.lastIndexOf(t)));
+    const lastClose = Math.max(...closeTags.map((t) => textBeforeMatch.lastIndexOf(t)));
+    if (lastOpen === -1) return false;
+    return lastClose === -1 || lastOpen > lastClose;
+  }
+
+  let result = html;
+
+  for (const { phrase, href } of sorted) {
+    if (total >= maxLinks) break;
+    if (excluded.has(phrase.toLowerCase())) continue;
+    if (usedHref.has(href)) continue;
+
+    const re = new RegExp(`\\b${escapeRegex(phrase)}\\b`, 'i');
+    let replaced = false;
+    result = result.replace(re, (match, offset, fullString) => {
+      if (replaced) return match;
+      const before = fullString.substring(0, offset);
+      if (isInsideAnchor(before)) return match;
+      if (isInsideHeading(before)) return match;
+      replaced = true;
+      total += 1;
+      usedHref.add(href);
+      return `<a href="${href}">${match}</a>`;
+    });
+  }
+
+  return result;
+}
+
+function injectAllInternalLinks(html, blogs, currentSlug, opts = {}) {
+  const withBlog = injectInternalLinks(html, blogs, currentSlug, opts);
+  return injectHubLinks(withBlog, opts);
+}
+
+module.exports = { injectInternalLinks, injectHubLinks, injectAllInternalLinks };

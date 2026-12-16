@@ -2,14 +2,14 @@
 
 const fs = require('fs');
 const path = require('path');
-const { injectInternalLinks } = require('./lib/inject-internal-links.js');
+const { injectAllInternalLinks } = require('./lib/inject-internal-links.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const BLOG_DIR = path.join(ROOT, 'blog');
 const BLOGS_JSON_PATH = path.join(ROOT, 'assets/data/blogs.json');
 
 const PROSE_REGEX =
-  /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*\n\s*<!-- CTA Block -->/;
+  /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*\n(?:\s*<!--ssr:blog-eeat-resources-->[\s\S]*?<!--\/ssr:blog-eeat-resources-->\s*\n)?\s*<aside class="blog-end-cta"/;
 const PROSE_REGEX_ALT =
   /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*\n\s*\n\s*<section class="[^"]*\bblog-inline-cta\b[^"]*"/;
 
@@ -52,7 +52,11 @@ function backfillFile(filePath, blogs, force) {
 
   const blogEntry = blogs.find((b) => b.slug === slug);
   const relatedSlugs = new Set(blogEntry?.related_posts || []);
-  const injected = injectInternalLinks(innerHtml, blogs, slug, { relatedSlugs });
+  const injected = injectAllInternalLinks(innerHtml, blogs, slug, {
+    relatedSlugs,
+    maxLinks: 8,
+    maxHubLinks: 5,
+  });
 
   if (injected === originalInnerHtml) {
     return { status: 'skip', reason: 'no links added' };

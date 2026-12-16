@@ -702,6 +702,10 @@ body[data-page="blog"] .hero {
     --hero-photo: url("/images/hero-banners/blog.webp");
 }
 
+body[data-page="404"] .hero {
+    --hero-photo: url("/images/hero-banners/home.webp");
+}
+
 .hero .container {
     position: relative;
     z-index: 2;
@@ -1372,6 +1376,59 @@ body[data-page="blog"] .hero {
     font-weight: 600;
 }
 
+/* Editorial EEAT / cross-link panels */
+.blog-eeat-resources {
+    margin: 2rem 0 1.5rem;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--card-bg);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.blog-eeat-resources h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.75rem;
+}
+
+.blog-eeat-resources__hubs,
+.blog-eeat-resources__external {
+    margin: 0.65rem 0 0;
+    color: var(--text-secondary);
+}
+
+.hub-editorial-links__list {
+    margin: 1rem 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+}
+
+.hub-editorial-links__list a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.hub-editorial-links__list a:hover {
+    text-decoration: underline;
+}
+
+.editorial-more-links {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.hub-editorial-links__external {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    line-height: 1.5;
+}
+
 /* FAQ accordion (help) */
 .faq-item {
     border: 1px solid var(--border-color);
@@ -1427,6 +1484,14 @@ body[data-page="blog"] .hero {
     color: var(--text-muted);
     font-size: 0.9rem;
     max-width: 520px;
+}
+
+.cta-banner__legal {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    max-width: 36rem;
+    margin: 0.65rem 0 0;
 }
 
 .scroll-top {

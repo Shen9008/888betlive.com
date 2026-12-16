@@ -9,8 +9,9 @@
     "build:css": "node tools/minify-css.cjs",
     "build:html-images": "node tools/html-enrich-images.cjs",
     "build:seo-assets": "npm run build:webp && npm run inject:hero-preload && npm run build:css && npm run build:html-images",
-    "build": "npm run build:seo-assets",
+    "build": "npm run build:seo-assets && npm run inject:chrome && npm run enhance:links",
     "inject:hero-preload": "node tools/inject-hero-preload.cjs",
+    "inject:chrome": "node scripts/lib/inject-chrome.js",
     "deploy": "npm run sync:images && npm run build && npx wrangler pages deploy . --project-name=888betlive",
     "build:images": "node tools/build-webp.cjs",
     "sync": "node scripts/content-sync.js",
@@ -21,6 +22,8 @@
     "sync:doctor": "node scripts/sync-doctor.js",
     "backfill": "node scripts/backfill-internal-links.js",
     "backfill:force": "node scripts/backfill-internal-links.js --force",
+    "enhance:links": "node scripts/enhance-site-links.js",
+    "enhance:links:force": "node scripts/enhance-site-links.js --force",
     "audit:links": "node scripts/audit-internal-links.js",
     "seo:blog-meta": "node tools/patch-blog-seo.cjs",
     "seo:meta-ctr": "node tools/patch-meta-ctr.cjs",
@@ -38,6 +41,7 @@
   "devDependencies": {
     "dotenv": "^16.4.7",
     "lightningcss": "^1.32.0",
-    "sharp": "^0.34.5"
+    "sharp": "^0.34.5",
+    "wrangler": "^4.134.0"
   }
 }
