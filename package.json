@@ -12,6 +12,7 @@
     "build": "npm run build:seo-assets && npm run inject:chrome && npm run enhance:links",
     "inject:hero-preload": "node tools/inject-hero-preload.cjs",
     "inject:chrome": "node scripts/lib/inject-chrome.js",
+    "urls:clean": "node scripts/lib/update-clean-urls.js",
     "deploy": "npm run sync:images && npm run build && npx wrangler pages deploy . --project-name=888betlive",
     "build:images": "node tools/build-webp.cjs",
     "sync": "node scripts/content-sync.js",
